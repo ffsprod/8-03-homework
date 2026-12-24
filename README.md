@@ -77,6 +77,12 @@ git merge --ff-only git-rebase
 
 ![Отказ при обычном push, fast-forward и итоговый граф](img/after.png)
 
+Граф репозитория — [GitHub Network](https://github.com/ffsprod/8-03-homework/network) и [GitLab, ветка 02-03](https://gitlab.com/ffsprod/8-03-homework/-/network/02-03).
+
+На графе в GitLab видно, что `git-merge` вошла в `main` отдельным коммитом слияния. После перемотки `main` и `git-rebase` указывают на один коммит `d815097`.
+
+![Ветки git-merge, git-rebase и main на графе GitLab](img/network.png)
+
 Для проверки передал скриптам три параметра, второй с пробелом. В исходном варианте получил одну строку. После изменений merge.sh вывел три пронумерованных параметра, а rebase.sh вывел каждый с подписью `Next parameter:` и в конце добавил разделитель. В обоих случаях «два слова» остались одним параметром.
 
 ![Проверка скриптов с аргументом из двух слов](img/args.png)
