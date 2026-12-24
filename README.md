@@ -10,3 +10,5 @@
 а также настройки .terraformrc и terraform.rc.
 
 В корневом .gitignore указал .idea/ и *.iml, чтобы не добавлять настройки IDE.
+
+Для проверки использовал `git check-ignore -v terraform/dev.tfvars`.
