@@ -12,3 +12,5 @@
 В корневом .gitignore указал .idea/ и *.iml, чтобы не добавлять настройки IDE.
 
 Для проверки использовал `git check-ignore -v terraform/dev.tfvars`.
+
+Файлы main.tf и .terraform.lock.hcl под эти правила не попадают.
