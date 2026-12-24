@@ -1,0 +1,23 @@
+# Локальные данные Terraform и состояние
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Отчёты об ошибках
+crash.log
+crash.*.log
+
+# Значения переменных
+*.tfvars
+*.tfvars.json
+
+# Локальные изменения конфигурации
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Настройки CLI
+.terraformrc
+terraform.rc
