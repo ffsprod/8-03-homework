@@ -25,23 +25,31 @@
 
 ![Изменения README.md до и после git add](img/index.png)
 
-В корневом [.gitignore](.gitignore) указал `.idea/` и `*.iml`, чтобы не добавлять настройки IDE.
+В корневом [.gitignore](.gitignore) указал `.idea/` и `*.iml`. Git будет игнорировать все папки с именем `.idea` со всем содержимым и все имена, заканчивающиеся на `.iml`.
 
-Для [terraform/.gitignore](terraform/.gitignore) использовал [шаблон с GitHub](https://github.com/github/gitignore/blob/main/Terraform.gitignore). В каталоге terraform и его подкаталогах Git будет игнорировать следующие файлы и папки.
+Правила из [terraform/.gitignore](terraform/.gitignore) действуют в папке `terraform` и во всех её подпапках. На файлы, которые Git уже отслеживает, эти правила не влияют.
 
-`.terraform/` — скачанные провайдеры и модули.
+Звёздочка `*` заменяет любое количество символов в имени, в том числе ноль. Через разделитель папок `/` она не переходит. Точка и подчёркивание в этих правилах означают именно точку и подчёркивание. Слеш в конце ограничивает правило папками, без него под правило могут попасть и файлы, и папки. Строки с `#` в начале — комментарии.
 
-`*.tfstate` и `*.tfstate.*` — состояние инфраструктуры и его копии. `.terraform.tfstate.lock.info` — временный файл блокировки состояния.
+`.terraform/` — игнорируются все папки с точным именем `.terraform` и всё, что в них лежит. Например, `terraform/test/.terraform/a.txt`. Обычный файл с именем `.terraform` под это правило не попадает.
 
-`crash.log` и `crash.*.log` — логи при аварийном завершении Terraform.
+`*.tfstate` — все имена, которые заканчиваются на `.tfstate`, например `dev.tfstate`.
 
-`*.tfvars` и `*.tfvars.json` — значения переменных, в том числе пароли и токены.
+`*.tfstate.*` — все имена, в которых встречается `.tfstate.` с точками с обеих сторон. До и после этой части могут быть любые символы. Например, `dev.tfstate.backup` и `prod.tfstate.1.old`.
 
-`override.tf`, `*_override.tf` и их варианты с расширением `.tf.json` — локальные изменения конфигурации.
+`.terraform.tfstate.lock.info` — точное совпадение имени. Этот файл также подходит под `*.tfstate.*`.
 
-`.terraformrc` и `terraform.rc` — настройки Terraform CLI.
+`crash.log` — только имя `crash.log`. По правилу `crash.*.log` имя должно начинаться с `crash.` и заканчиваться на `.log`. Между двумя точками может быть любая строка, например `crash.123.log` или `crash.dev.1.log`. У `crash.log` всего одна точка, поэтому оно указано отдельно.
 
-Проверил через `git check-ignore -v`. Для dev.tfvars и terraform.tfstate.backup Git показал строки из .gitignore. Для main.tf и .terraform.lock.hcl совпадений нет.
+`*.tfvars` и `*.tfvars.json` — все имена с окончанием `.tfvars` или `.tfvars.json`. Например, `dev.tfvars` и `prod.tfvars.json`. Файл `dev.tfvars.bak` останется виден в Git.
+
+`override.tf` и `override.tf.json` — два точных имени.
+
+`*_override.tf` и `*_override.tf.json` — все имена, которые заканчиваются на `_override.tf` или `_override.tf.json`. Подчёркивание обязательно. Например, `test_override.tf` и `_override.tf.json` подходят, а `test-override.tf` не подходит.
+
+`.terraformrc` и `terraform.rc` — только эти два имени. В первом случае точка стоит в начале, во втором — перед `rc`.
+
+Проверил через `git check-ignore -v`. Внутри `terraform` для `dev.tfvars` и `terraform.tfstate.backup` Git показал соответствующие правила. Для `main.tf` и `.terraform.lock.hcl` совпадений нет.
 
 Далее добавил два файла. Через `git rm` удалил will_be_deleted.txt, а через `git mv` переименовал will_be_moved.txt в [has_been_moved.txt](has_been_moved.txt). Внутри осталась строка `will_be_moved`. В выводе `git diff --name-status HEAD~1 HEAD` видно `R100`, т.е. содержимое при переименовании полностью совпало.
 
